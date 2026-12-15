@@ -1,0 +1,10 @@
+-- @description FERRO_Razor Transients or Sustains
+-- @version 0.1.1
+-- @author FERRO
+-- @link Requirements and installation https://github.com/ferropop/FERRO-ReaPack#readme
+-- @changelog
+--   First ReaPack release. Press 1 for Transients or 2 for Sustains in the ReaImGui window.
+--   Render the post-fader signal to a new track above the source and preserve gaps between razor areas.
+-- @metapackage
+-- @provides
+--   [main=main] /FERRO_Razor Transients or Sustains/Files/FERRO_Razor Transients or Sustains.lua > FERRO_Razor Transients or Sustains.lua

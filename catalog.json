@@ -151,6 +151,37 @@
       "title": "INOUTgain",
       "type": "lua",
       "version": "0.3.2"
+    },
+    "razor-transients-or-sustains": {
+      "author": "FERRO",
+      "category": "Audio",
+      "changes": [
+        "First ReaPack release. Press 1 for Transients or 2 for Sustains in the ReaImGui window.",
+        "Render the post-fader signal to a new track above the source and preserve gaps between razor areas."
+      ],
+      "files": [
+        {
+          "path": "FERRO_Razor Transients or Sustains/Files/FERRO_Razor Transients or Sustains.lua",
+          "platform": null,
+          "sections": [
+            "main"
+          ],
+          "sha256": "33a4bdee7e183f47e121ada40c348e04886fd0b0a31e37ad68d9290d37985b26",
+          "target": "FERRO_Razor Transients or Sustains.lua",
+          "type": "script"
+        }
+      ],
+      "folder": "FERRO_Razor Transients or Sustains",
+      "package": "FERRO_Razor Transients or Sustains/FERRO_Razor Transients or Sustains.lua",
+      "requires": [
+        "REAPER 7",
+        "ReaImGui 0.10 or newer",
+        "Stock JSFX Transient Controller and Channel Polarity Control"
+      ],
+      "summary": "Render transients or sustains from one track’s razor edits to an aligned stereo track.",
+      "title": "Razor Transients or Sustains",
+      "type": "lua",
+      "version": "0.1.1"
     }
   },
   "repository": "ferropop/FERRO-ReaPack"
