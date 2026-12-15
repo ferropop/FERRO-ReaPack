@@ -1,15 +1,9 @@
 # FERRO
 
-Scripts and effects for REAPER, distributed through ReaPack.
-
-## Install
-
-1. In REAPER, open **Extensions → ReaPack → Import repositories**.
-2. Paste the URL below and confirm.
-3. Open **Browse packages** and search for **FERRO_**.
+Import this URL in ReaPack, then browse packages and search for FERRO_.
 
 https://raw.githubusercontent.com/ferropop/FERRO-ReaPack/main/index.xml
 
-## Packages
-
-No packages have been released yet.
+| Tool | Version | Group | Purpose | Requires |
+|---|---|---|---|---|
+| FERRO_INOUTgain | 0.3.1 | FX | Add automatable stereo input and output gain to individual track FX from a floating or FX rack panel. | REAPER 7.86 or later, ReaImGui 0.10 or later, js_ReaScriptAPI |

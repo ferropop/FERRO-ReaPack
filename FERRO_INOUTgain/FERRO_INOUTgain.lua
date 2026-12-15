@@ -1,0 +1,26 @@
+-- @description FERRO_INOUTgain
+-- @version 0.3.1
+-- @author FERRO
+-- @link Requirements and installation https://github.com/ferropop/FERRO-ReaPack#readme
+-- @changelog
+--   First ReaPack release with five Main actions and the stereo gain JSFX.
+--   Run FERRO_INOUTgain on a track FX to add output gain, then use Add IN to add input gain.
+--   Supports nested serial FX, grouped deletion and review of unassigned gain stages.
+--   Optional launch support is in Startup.lua. Use only one INOUTgain panel at a time.
+-- @metapackage
+-- @provides
+--   [main=main] /FERRO_INOUTgain/Files/FERRO_INOUTgain.lua > FERRO_INOUTgain.lua
+--   [main=main] /FERRO_INOUTgain/Files/FERRO_INOUTgain - Enable input only.lua > FERRO_INOUTgain - Enable input only.lua
+--   [main=main] /FERRO_INOUTgain/Files/FERRO_INOUTgain - Enable output only.lua > FERRO_INOUTgain - Enable output only.lua
+--   [main=main] /FERRO_INOUTgain/Files/FERRO_INOUTgain - Enable on focused FX.lua > FERRO_INOUTgain - Enable on focused FX.lua
+--   [main=main] /FERRO_INOUTgain/Files/FERRO_INOUTgain - Panel.lua > FERRO_INOUTgain - Panel.lua
+--   [nomain] /FERRO_INOUTgain/Files/lib/cleanup.lua > lib/cleanup.lua
+--   [nomain] /FERRO_INOUTgain/Files/lib/gain.lua > lib/gain.lua
+--   [nomain] /FERRO_INOUTgain/Files/lib/panel.lua > lib/panel.lua
+--   [nomain] /FERRO_INOUTgain/Files/lib/review.lua > lib/review.lua
+--   [nomain] /FERRO_INOUTgain/Files/lib/start.lua > lib/start.lua
+--   [nomain] /FERRO_INOUTgain/Files/lib/target.lua > lib/target.lua
+--   [nomain] /FERRO_INOUTgain/Files/lib/tree.lua > lib/tree.lua
+--   [nomain] /FERRO_INOUTgain/Files/lib/window_buddy.lua > lib/window_buddy.lua
+--   [nomain] /FERRO_INOUTgain/Files/Startup.lua > Startup.lua
+--   [effect] /FERRO_INOUTgain/Files/effect/FERRO_INOUTgain.jsfx > FERRO_INOUTgain.jsfx

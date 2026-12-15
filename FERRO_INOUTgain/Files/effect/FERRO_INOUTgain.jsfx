@@ -1,0 +1,60 @@
+desc:FERRO_INOUTgain
+// v0.3.1 | Window Buddies
+// One stereo gain stage. The controller assigns the role and target by FX GUID.
+slider1:0<-60,24,0.01>Gain (dB)
+in_pin:Left
+in_pin:Right
+out_pin:Left
+out_pin:Right
+
+@init
+ext_nodenorm = 1;
+ext_tail_size = -2;
+db_to_ln = log(10)/20;
+db = goal = slider1;
+remaining = 0;
+first_block = 1;
+
+@block
+pos = 0;
+point = slider_next_chg(1, next_db);
+point == 0 ? (
+  db = next_db;
+  point = slider_next_chg(1, next_db);
+) : (point > 0 || first_block) ? db = slider1;
+
+point > 0 ? (
+  goal = next_db;
+  remaining = point;
+  step = (goal-db)/remaining;
+) : (
+  // No automation segment. Smooth a manual adjustment over 3 ms, even
+  // if the ramp must continue across several short audio buffers.
+  slider1 !== goal || first_block ? (
+    goal = slider1;
+    remaining = db === goal ? 0 : max(1,floor(srate*0.003));
+    step = remaining ? (goal-db)/remaining : 0;
+  );
+);
+first_block = 0;
+
+@sample
+pos == point ? (
+  db = goal;
+  point = slider_next_chg(1,next_db);
+  point > pos ? (
+    goal = next_db;
+    remaining = point-pos;
+    step = (goal-db)/remaining;
+  ) : remaining = 0;
+);
+db !== 0 ? (
+  multiplier = exp(db*db_to_ln);
+  spl0 *= multiplier;
+  spl1 *= multiplier;
+);
+remaining > 0 ? (
+  remaining -= 1;
+  db = remaining ? db+step : goal;
+);
+pos += 1;

@@ -1,5 +1,159 @@
 {
   "format": "ferro-v1",
-  "packages": {},
+  "packages": {
+    "inoutgain": {
+      "author": "FERRO",
+      "category": "FX",
+      "changes": [
+        "First ReaPack release with five Main actions and the stereo gain JSFX.",
+        "Run FERRO_INOUTgain on a track FX to add output gain, then use Add IN to add input gain.",
+        "Supports nested serial FX, grouped deletion and review of unassigned gain stages.",
+        "Optional launch support is in Startup.lua. Use only one INOUTgain panel at a time."
+      ],
+      "files": [
+        {
+          "path": "FERRO_INOUTgain/Files/FERRO_INOUTgain.lua",
+          "platform": null,
+          "sections": [
+            "main"
+          ],
+          "sha256": "ddd4d3c864e48c4bf9f79ee2249bc26bb3d0acf83495d6b8d91b0547c8a10fc0",
+          "target": "FERRO_INOUTgain.lua",
+          "type": "script"
+        },
+        {
+          "path": "FERRO_INOUTgain/Files/FERRO_INOUTgain - Enable input only.lua",
+          "platform": null,
+          "sections": [
+            "main"
+          ],
+          "sha256": "b435e2037b7f653e4ce109ecc541daaf2d033cd7f9a783bb01b34750cf00709a",
+          "target": "FERRO_INOUTgain - Enable input only.lua",
+          "type": "script"
+        },
+        {
+          "path": "FERRO_INOUTgain/Files/FERRO_INOUTgain - Enable output only.lua",
+          "platform": null,
+          "sections": [
+            "main"
+          ],
+          "sha256": "518d8be6b50694e8c3b794877a0e0d83cda21b362ca912f2c89946d343630c58",
+          "target": "FERRO_INOUTgain - Enable output only.lua",
+          "type": "script"
+        },
+        {
+          "path": "FERRO_INOUTgain/Files/FERRO_INOUTgain - Enable on focused FX.lua",
+          "platform": null,
+          "sections": [
+            "main"
+          ],
+          "sha256": "4a1353fde12ecdfb9798aefcbb5bc8533b38d5eecc709e5f0681aa39e71c3ace",
+          "target": "FERRO_INOUTgain - Enable on focused FX.lua",
+          "type": "script"
+        },
+        {
+          "path": "FERRO_INOUTgain/Files/FERRO_INOUTgain - Panel.lua",
+          "platform": null,
+          "sections": [
+            "main"
+          ],
+          "sha256": "d273d2c45460b3acb272883b0fb948fa4d946225442073c53de70a013b3ae6f2",
+          "target": "FERRO_INOUTgain - Panel.lua",
+          "type": "script"
+        },
+        {
+          "path": "FERRO_INOUTgain/Files/lib/cleanup.lua",
+          "platform": null,
+          "sections": [],
+          "sha256": "d35c99528e7d3e6a612963229a64cd20d67a79d4235ab7b835e89960b60f31b2",
+          "target": "lib/cleanup.lua",
+          "type": "script"
+        },
+        {
+          "path": "FERRO_INOUTgain/Files/lib/gain.lua",
+          "platform": null,
+          "sections": [],
+          "sha256": "c8eab14267fa484895b6d50fd6118cfd6c582e8fff0e61f8591a10f3ee1337db",
+          "target": "lib/gain.lua",
+          "type": "script"
+        },
+        {
+          "path": "FERRO_INOUTgain/Files/lib/panel.lua",
+          "platform": null,
+          "sections": [],
+          "sha256": "202436a5ae386b2e3351d9ea1c03b0a2bb9d11ca04ba036ec54ee12ff4306d47",
+          "target": "lib/panel.lua",
+          "type": "script"
+        },
+        {
+          "path": "FERRO_INOUTgain/Files/lib/review.lua",
+          "platform": null,
+          "sections": [],
+          "sha256": "b2c7329d4a4be834ddf63a508948e0fc5547dac0aab7941c6e4c98d5b3ac77a8",
+          "target": "lib/review.lua",
+          "type": "script"
+        },
+        {
+          "path": "FERRO_INOUTgain/Files/lib/start.lua",
+          "platform": null,
+          "sections": [],
+          "sha256": "b51272eb927e927ff052450b77e2d2043c19f16356c204bc8faa72509b8a6cf0",
+          "target": "lib/start.lua",
+          "type": "script"
+        },
+        {
+          "path": "FERRO_INOUTgain/Files/lib/target.lua",
+          "platform": null,
+          "sections": [],
+          "sha256": "1cfb435748847f01232f3a71a55f87a791a99268ebbaae313c0876ba9ba63272",
+          "target": "lib/target.lua",
+          "type": "script"
+        },
+        {
+          "path": "FERRO_INOUTgain/Files/lib/tree.lua",
+          "platform": null,
+          "sections": [],
+          "sha256": "3ac5171a513847be5822bee0b9428f3770a3d24c9bd67ba687cd2ffaff9f10b1",
+          "target": "lib/tree.lua",
+          "type": "script"
+        },
+        {
+          "path": "FERRO_INOUTgain/Files/lib/window_buddy.lua",
+          "platform": null,
+          "sections": [],
+          "sha256": "17cafbf5beb0424799aa5ca88e77b5d96e636baf8fe632d23e1da1e6a2d05028",
+          "target": "lib/window_buddy.lua",
+          "type": "script"
+        },
+        {
+          "path": "FERRO_INOUTgain/Files/Startup.lua",
+          "platform": null,
+          "sections": [],
+          "sha256": "649d5683a510615ea1b4ca737925ed4a41829c8e01aecf7f1ac576e0a1c73a3c",
+          "target": "Startup.lua",
+          "type": "script"
+        },
+        {
+          "path": "FERRO_INOUTgain/Files/effect/FERRO_INOUTgain.jsfx",
+          "platform": null,
+          "sections": [],
+          "sha256": "76ae2f9c585e43919fafd6cb9ad6207226135de8c349d71ef04153dc4e0905ed",
+          "target": "FERRO_INOUTgain.jsfx",
+          "type": "effect"
+        }
+      ],
+      "folder": "FERRO_INOUTgain",
+      "package": "FERRO_INOUTgain/FERRO_INOUTgain.lua",
+      "requires": [
+        "REAPER 7.86 or later",
+        "ReaImGui 0.10 or later",
+        "js_ReaScriptAPI"
+      ],
+      "summary": "Add automatable stereo input and output gain to individual track FX from a floating or FX rack panel.",
+      "title": "INOUTgain",
+      "type": "lua",
+      "version": "0.3.1"
+    }
+  },
   "repository": "ferropop/FERRO-ReaPack"
 }
