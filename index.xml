@@ -1,2 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<index version="1" name="FERRO"/>
+<index version="1" name="FERRO" commit="966b1787775ee50e80aad53930290a0aa5192c3d">
+  <category name="FERRO_INOUTgain">
+    <reapack name="FERRO_INOUTgain.lua" type="script" desc="FERRO_INOUTgain">
+      <metadata>
+        <link rel="website" href="https://github.com/ferropop/FERRO-ReaPack#readme">Requirements and installation</link>
+      </metadata>
+      <version name="0.3.1" author="FERRO" time="2026-12-15T16:11:47Z">
+        <changelog><![CDATA[First ReaPack release with five Main actions and the stereo gain JSFX.
+Run FERRO_INOUTgain on a track FX to add output gain, then use Add IN to add input gain.
+Supports nested serial FX, grouped deletion and review of unassigned gain stages.
+Optional launch support is in Startup.lua. Use only one INOUTgain panel at a time.]]></changelog>
+        <source main="main" file="FERRO_INOUTgain.lua">https://raw.githubusercontent.com/ferropop/FERRO-ReaPack/966b1787775ee50e80aad53930290a0aa5192c3d/FERRO_INOUTgain/Files/FERRO_INOUTgain.lua</source>
+        <source main="main" file="FERRO_INOUTgain - Enable input only.lua">https://raw.githubusercontent.com/ferropop/FERRO-ReaPack/966b1787775ee50e80aad53930290a0aa5192c3d/FERRO_INOUTgain/Files/FERRO_INOUTgain%20-%20Enable%20input%20only.lua</source>
+        <source main="main" file="FERRO_INOUTgain - Enable output only.lua">https://raw.githubusercontent.com/ferropop/FERRO-ReaPack/966b1787775ee50e80aad53930290a0aa5192c3d/FERRO_INOUTgain/Files/FERRO_INOUTgain%20-%20Enable%20output%20only.lua</source>
+        <source main="main" file="FERRO_INOUTgain - Enable on focused FX.lua">https://raw.githubusercontent.com/ferropop/FERRO-ReaPack/966b1787775ee50e80aad53930290a0aa5192c3d/FERRO_INOUTgain/Files/FERRO_INOUTgain%20-%20Enable%20on%20focused%20FX.lua</source>
+        <source main="main" file="FERRO_INOUTgain - Panel.lua">https://raw.githubusercontent.com/ferropop/FERRO-ReaPack/966b1787775ee50e80aad53930290a0aa5192c3d/FERRO_INOUTgain/Files/FERRO_INOUTgain%20-%20Panel.lua</source>
+        <source file="lib/cleanup.lua">https://raw.githubusercontent.com/ferropop/FERRO-ReaPack/966b1787775ee50e80aad53930290a0aa5192c3d/FERRO_INOUTgain/Files/lib/cleanup.lua</source>
+        <source file="lib/gain.lua">https://raw.githubusercontent.com/ferropop/FERRO-ReaPack/966b1787775ee50e80aad53930290a0aa5192c3d/FERRO_INOUTgain/Files/lib/gain.lua</source>
+        <source file="lib/panel.lua">https://raw.githubusercontent.com/ferropop/FERRO-ReaPack/966b1787775ee50e80aad53930290a0aa5192c3d/FERRO_INOUTgain/Files/lib/panel.lua</source>
+        <source file="lib/review.lua">https://raw.githubusercontent.com/ferropop/FERRO-ReaPack/966b1787775ee50e80aad53930290a0aa5192c3d/FERRO_INOUTgain/Files/lib/review.lua</source>
+        <source file="lib/start.lua">https://raw.githubusercontent.com/ferropop/FERRO-ReaPack/966b1787775ee50e80aad53930290a0aa5192c3d/FERRO_INOUTgain/Files/lib/start.lua</source>
+        <source file="lib/target.lua">https://raw.githubusercontent.com/ferropop/FERRO-ReaPack/966b1787775ee50e80aad53930290a0aa5192c3d/FERRO_INOUTgain/Files/lib/target.lua</source>
+        <source file="lib/tree.lua">https://raw.githubusercontent.com/ferropop/FERRO-ReaPack/966b1787775ee50e80aad53930290a0aa5192c3d/FERRO_INOUTgain/Files/lib/tree.lua</source>
+        <source file="lib/window_buddy.lua">https://raw.githubusercontent.com/ferropop/FERRO-ReaPack/966b1787775ee50e80aad53930290a0aa5192c3d/FERRO_INOUTgain/Files/lib/window_buddy.lua</source>
+        <source file="Startup.lua">https://raw.githubusercontent.com/ferropop/FERRO-ReaPack/966b1787775ee50e80aad53930290a0aa5192c3d/FERRO_INOUTgain/Files/Startup.lua</source>
+        <source type="effect" file="FERRO_INOUTgain.jsfx">https://raw.githubusercontent.com/ferropop/FERRO-ReaPack/966b1787775ee50e80aad53930290a0aa5192c3d/FERRO_INOUTgain/Files/effect/FERRO_INOUTgain.jsfx</source>
+      </version>
+    </reapack>
+  </category>
+</index>
