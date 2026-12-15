@@ -1,5 +1,5 @@
 desc:FERRO_INOUTgain
-// v0.3.1 | Window Buddies
+// v0.3.2 | Window Buddies
 // One stereo gain stage. The controller assigns the role and target by FX GUID.
 slider1:0<-60,24,0.01>Gain (dB)
 in_pin:Left

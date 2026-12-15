@@ -1,12 +1,10 @@
 -- @description FERRO_INOUTgain
--- @version 0.3.1
+-- @version 0.3.2
 -- @author FERRO
 -- @link Requirements and installation https://github.com/ferropop/FERRO-ReaPack#readme
 -- @changelog
---   First ReaPack release with five Main actions and the stereo gain JSFX.
---   Run FERRO_INOUTgain on a track FX to add output gain, then use Add IN to add input gain.
---   Supports nested serial FX, grouped deletion and review of unassigned gain stages.
---   Optional launch support is in Startup.lua. Use only one INOUTgain panel at a time.
+--   After Delete plugin in the FX rack, select and focus the nearest preceding plug-in, skipping INOUTgain stages and container headings.
+--   If no earlier plug-in exists, select the next one when available. Deleting from a floating editor leaves rack focus alone.
 -- @metapackage
 -- @provides
 --   [main=main] /FERRO_INOUTgain/Files/FERRO_INOUTgain.lua > FERRO_INOUTgain.lua

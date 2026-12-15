@@ -1,6 +1,6 @@
 -- All destructive operations are user initiated. Re-read the tree after
 -- prompts and before each delete because container addresses can change.
-return function(M,T,links,save,helper,transaction)
+return function(M,T,links,save,helper,transaction,U)
   local R=reaper
   local function name(t,n)
     local _,value=R.TrackFX_GetFXName(t,n.i,'')
@@ -31,6 +31,21 @@ return function(M,T,links,save,helper,transaction)
   local function leaf(t,n)
     return n and (not n.count or n.count==0) and T.prop(t,n.i,'fx_type')~='Container'
   end
+  -- The rack lists a container's contents before its next sibling. Preserve
+  -- the nearest real FX by GUID, since deleting even one row changes addresses.
+  local function neighbor(b,tree,target)
+    if b.kind~='rack' then return end
+    local previous,passed
+    for _,n in ipairs(tree.order) do
+      if n==target then
+        if previous then return previous end
+        passed=true
+      elseif leaf(b.track,n) and not helper(b.track,n.i) then
+        if passed then return n.id end
+        previous=n.id
+      end
+    end
+  end
   local function deletePlan(b)
     local s=M.state(b)
     if not s or not s.managed or s.IN.broken or s.OUT.broken then return end
@@ -56,7 +71,7 @@ return function(M,T,links,save,helper,transaction)
     end
     ids[#ids+1]=target.id
     local location=trackLabel(t)..'\n'..path(t,target)
-    return {ids=ids,location=location,what=table.concat(stages,' + '),
+    return {ids=ids,location=location,what=table.concat(stages,' + '),focusID=neighbor(b,tree,target),
       key=signature(target)..'|'..table.concat(ids,'|')..'|'..location}
   end
   function M.deletePlugin(b)
@@ -83,6 +98,13 @@ return function(M,T,links,save,helper,transaction)
           save(t,all)
           error(k==1 and 'REAPER could not delete this group. Nothing was deleted.'
             or 'REAPER stopped partway through deletion. Use Undo to restore the group.',0)
+        end
+      end
+      if current.focusID and M.valid(b) then
+        local tree=T.read(t)
+        local nextFX=tree and tree.ids[current.focusID]
+        if leaf(t,nextFX) and not helper(t,nextFX.i) then
+          U.focusRackFX(b,nextFX)
         end
       end
     end)

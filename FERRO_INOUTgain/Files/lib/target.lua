@@ -120,6 +120,29 @@ function U.lastParameter(b)
   local param=tonumber(value:match('^%s*%-?%d+[%s,]+(%-?%d+)%s*$'))
   return param and param>=0 and param or 0
 end
+local function remember(t,i,touched)
+  R.TrackFX_SetNamedConfigParm(t,i,'focused','1')
+  local count=R.TrackFX_GetNumParams(t,i)
+  if count>0 then
+    local p=touched and touched>=0 and touched<count and touched or 0
+    R.TrackFX_SetNamedConfigParm(t,i,'last_touched',tostring(p))
+  end
+end
+function U.focusRackFX(b,n)
+  local t,i=b.track,n.i
+  -- A chain with no current selection (-2) is still open. Never reopen a
+  -- closed chain or activate a different window after a floating delete.
+  if b.kind~='rack' or R.TrackFX_GetChainVisible(t)==-1 then return end
+  if b.hwnd and not live(b.hwnd) then return end
+  if R.TrackFX_GetFXGUID(t,i)~=n.id then return end
+  local touched=U.lastParameter({track=t,index=i})
+  R.TrackFX_Show(t,i,1)
+  if live(b.hwnd) and R.JS_Window_SetFocus then
+    local list=R.JS_Window_FindChildByID(b.hwnd,1076)
+    if live(list) then R.JS_Window_SetFocus(list) end
+  end
+  remember(t,i,touched)
+end
 function U.reselect(b,tree,touched)
   local n=tree and tree.ids[b.id]
   if not n then return end
@@ -137,11 +160,6 @@ function U.reselect(b,tree,touched)
     R.TrackFX_SetNamedConfigParm(t,i,'chain_sel',tostring(i))
   end
   if visible and U.selected(t,tree)~=i then R.TrackFX_Show(t,i,1) end
-  R.TrackFX_SetNamedConfigParm(t,i,'focused','1')
-  local count=R.TrackFX_GetNumParams(t,i)
-  if count>0 then
-    local p=touched and touched>=0 and touched<count and touched or 0
-    R.TrackFX_SetNamedConfigParm(t,i,'last_touched',tostring(p))
-  end
+  remember(t,i,touched)
 end
 return U

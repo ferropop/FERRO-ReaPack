@@ -1,7 +1,7 @@
 local R=reaper
 local root=debug.getinfo(1,'S').source:sub(2):match('^(.*[\\/])lib[\\/]')
 local title='FERRO_INOUTgain'
-local build='0.3.1'
+local build='0.3.2'
 local A={}
 function A.active(on)
   if on then

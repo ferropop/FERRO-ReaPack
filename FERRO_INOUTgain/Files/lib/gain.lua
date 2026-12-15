@@ -1,4 +1,4 @@
--- INOUTgain 0.3.1. Retain existing track metadata across releases.
+-- INOUTgain 0.3.2. Retain existing track metadata across releases.
 local R=reaper
 local here=debug.getinfo(1,'S').source:sub(2):match('^(.*[\\/])')
 local T=dofile(here..'tree.lua')
@@ -259,5 +259,5 @@ function M.finish(b,id)
   local n=tree and tree.ids[id]
   if n and helper(b.track,n.i) then R.TrackFX_EndParamEdit(b.track,n.i,0) end
 end
-dofile(here..'cleanup.lua')(M,T,links,save,helper,transaction)
+dofile(here..'cleanup.lua')(M,T,links,save,helper,transaction,U)
 return M
