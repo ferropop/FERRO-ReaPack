@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<index version="1" name="FERRO" commit="4c905222e6c6852e19ecc258ab3fd0d8851f01b9">
+<index version="1" name="FERRO" commit="d63f1c7fe22405d5ea0571663202f3b8755ee23a">
   <category name="FERRO_INOUTgain">
     <reapack name="FERRO_INOUTgain.lua" type="script" desc="FERRO_INOUTgain">
       <metadata>
@@ -44,6 +44,18 @@ If no earlier plug-in exists, select the next one when available. Deleting from 
         <source file="lib/window_buddy.lua">https://raw.githubusercontent.com/ferropop/FERRO-ReaPack/4c905222e6c6852e19ecc258ab3fd0d8851f01b9/FERRO_INOUTgain/Files/lib/window_buddy.lua</source>
         <source file="Startup.lua">https://raw.githubusercontent.com/ferropop/FERRO-ReaPack/4c905222e6c6852e19ecc258ab3fd0d8851f01b9/FERRO_INOUTgain/Files/Startup.lua</source>
         <source type="effect" file="FERRO_INOUTgain.jsfx">https://raw.githubusercontent.com/ferropop/FERRO-ReaPack/4c905222e6c6852e19ecc258ab3fd0d8851f01b9/FERRO_INOUTgain/Files/effect/FERRO_INOUTgain.jsfx</source>
+      </version>
+    </reapack>
+  </category>
+  <category name="FERRO_Razor Transients or Sustains">
+    <reapack name="FERRO_Razor Transients or Sustains.lua" type="script" desc="FERRO_Razor Transients or Sustains">
+      <metadata>
+        <link rel="website" href="https://github.com/ferropop/FERRO-ReaPack#readme">Requirements and installation</link>
+      </metadata>
+      <version name="0.1.1" author="FERRO" time="2026-12-15T22:10:47Z">
+        <changelog><![CDATA[First ReaPack release. Press 1 for Transients or 2 for Sustains in the ReaImGui window.
+Render the post-fader signal to a new track above the source and preserve gaps between razor areas.]]></changelog>
+        <source main="main" file="FERRO_Razor Transients or Sustains.lua">https://raw.githubusercontent.com/ferropop/FERRO-ReaPack/d63f1c7fe22405d5ea0571663202f3b8755ee23a/FERRO_Razor%20Transients%20or%20Sustains/Files/FERRO_Razor%20Transients%20or%20Sustains.lua</source>
       </version>
     </reapack>
   </category>
