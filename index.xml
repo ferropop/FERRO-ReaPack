@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<index version="1" name="FERRO" commit="d63f1c7fe22405d5ea0571663202f3b8755ee23a">
+<index version="1" name="FERRO" commit="717f4e3082df725753692d04f956407abfed7358">
+  <category name="FERRO_CABLEsends">
+    <reapack name="FERRO_CABLEsends.lua" type="script" desc="FERRO_CABLEsends">
+      <metadata>
+        <link rel="website" href="https://github.com/ferropop/FERRO-ReaPack#readme">Requirements and installation</link>
+      </metadata>
+      <version name="0.4.5" author="FERRO" time="2026-12-16T04:51:10Z">
+        <changelog><![CDATA[First ReaPack release as CABLEsends.
+Patch stereo sends, inspect signal direction and destination pairs, and edit cables directly in the mixer.
+Reduce Windows redraw cost with bounded rack scans and batched cable strokes.]]></changelog>
+        <source main="main" file="FERRO_CABLEsends.lua">https://raw.githubusercontent.com/ferropop/FERRO-ReaPack/717f4e3082df725753692d04f956407abfed7358/FERRO_CABLEsends/Files/FERRO_CABLEsends.lua</source>
+        <source file="Mixer Wiring/Input.lua">https://raw.githubusercontent.com/ferropop/FERRO-ReaPack/717f4e3082df725753692d04f956407abfed7358/FERRO_CABLEsends/Files/Mixer%20Wiring/Input.lua</source>
+        <source file="Mixer Wiring/Routing.lua">https://raw.githubusercontent.com/ferropop/FERRO-ReaPack/717f4e3082df725753692d04f956407abfed7358/FERRO_CABLEsends/Files/Mixer%20Wiring/Routing.lua</source>
+        <source file="README.txt">https://raw.githubusercontent.com/ferropop/FERRO-ReaPack/717f4e3082df725753692d04f956407abfed7358/FERRO_CABLEsends/Files/README.txt</source>
+      </version>
+    </reapack>
+  </category>
   <category name="FERRO_INOUTgain">
     <reapack name="FERRO_INOUTgain.lua" type="script" desc="FERRO_INOUTgain">
       <metadata>
