@@ -1,6 +1,61 @@
 {
   "format": "ferro-v1",
   "packages": {
+    "cablesends": {
+      "author": "FERRO",
+      "category": "Mixing",
+      "changes": [
+        "First ReaPack release as CABLEsends.",
+        "Patch stereo sends, inspect signal direction and destination pairs, and edit cables directly in the mixer.",
+        "Reduce Windows redraw cost with bounded rack scans and batched cable strokes."
+      ],
+      "files": [
+        {
+          "path": "FERRO_CABLEsends/Files/FERRO_CABLEsends.lua",
+          "platform": null,
+          "sections": [
+            "main"
+          ],
+          "sha256": "1c82910be52fcad894fb0c086bdaf77c6bc0f83e9c40156923c92d089825ede0",
+          "target": "FERRO_CABLEsends.lua",
+          "type": "script"
+        },
+        {
+          "path": "FERRO_CABLEsends/Files/Mixer Wiring/Input.lua",
+          "platform": null,
+          "sections": [],
+          "sha256": "2f3eda3e9549f2fd76c604a0be867eeed33fbf956c5a84e4bca020e830729600",
+          "target": "Mixer Wiring/Input.lua",
+          "type": "script"
+        },
+        {
+          "path": "FERRO_CABLEsends/Files/Mixer Wiring/Routing.lua",
+          "platform": null,
+          "sections": [],
+          "sha256": "0f901a9d6b8646e2878862ad4277b73a618a7b37bbef782755fc03781c3cff3d",
+          "target": "Mixer Wiring/Routing.lua",
+          "type": "script"
+        },
+        {
+          "path": "FERRO_CABLEsends/Files/README.txt",
+          "platform": null,
+          "sections": [],
+          "sha256": "2c484116df96b4e36a6cc5c39e32b1a99a05551197940bd2dbe1479ac3213949",
+          "target": "README.txt",
+          "type": "script"
+        }
+      ],
+      "folder": "FERRO_CABLEsends",
+      "package": "FERRO_CABLEsends/FERRO_CABLEsends.lua",
+      "requires": [
+        "ReaImGui",
+        "js_ReaScriptAPI"
+      ],
+      "summary": "Show and rewire REAPER mixer sends and receives as animated cables between stereo channel pairs.",
+      "title": "CABLEsends",
+      "type": "lua",
+      "version": "0.4.5"
+    },
     "inoutgain": {
       "author": "FERRO",
       "category": "FX",

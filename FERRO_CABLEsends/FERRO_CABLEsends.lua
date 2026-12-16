@@ -1,0 +1,14 @@
+-- @description FERRO_CABLEsends
+-- @version 0.4.5
+-- @author FERRO
+-- @link Requirements and installation https://github.com/ferropop/FERRO-ReaPack#readme
+-- @changelog
+--   First ReaPack release as CABLEsends.
+--   Patch stereo sends, inspect signal direction and destination pairs, and edit cables directly in the mixer.
+--   Reduce Windows redraw cost with bounded rack scans and batched cable strokes.
+-- @metapackage
+-- @provides
+--   [main=main] /FERRO_CABLEsends/Files/FERRO_CABLEsends.lua > FERRO_CABLEsends.lua
+--   [nomain] /FERRO_CABLEsends/Files/Mixer Wiring/Input.lua > Mixer Wiring/Input.lua
+--   [nomain] /FERRO_CABLEsends/Files/Mixer Wiring/Routing.lua > Mixer Wiring/Routing.lua
+--   [nomain] /FERRO_CABLEsends/Files/README.txt > README.txt
