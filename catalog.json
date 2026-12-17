@@ -60,8 +60,11 @@
       "author": "FERRO",
       "category": "FX",
       "changes": [
-        "After Delete plugin in the FX rack, select and focus the nearest preceding plug-in, skipping INOUTgain stages and container headings.",
-        "If no earlier plug-in exists, select the next one when available. Deleting from a floating editor leaves rack focus alone."
+        "New optional Main action FERRO_INOUTgain - Container wraps the plug-in and linked stages together, adds OUT if needed and keeps their place in nested chains. The original shortcut still adds OUT directly.",
+        "The panel follows a floating plug-in without opening the FX rack. Open the container yourself and Follow selects the plug-in once, leaving you free to select helpers and other FX.",
+        "Wrapping checks audio pin mappings and existing envelope point counts. New stereo gain stages process channels 1/2. Check sidechains and multi-output setups before mixing.",
+        "Remove the last gain stage to move the plug-in back and clean up its wrapper. Delete plugin can remove the whole group in one undo step. If you added other FX, you can keep them.",
+        "Control the owning track with a vertical volume fader, pan, mute and solo. Ctrl-click or Command-click the fader to reset to 0 dB. Each drag creates one undo step."
       ],
       "files": [
         {
@@ -70,7 +73,7 @@
           "sections": [
             "main"
           ],
-          "sha256": "b33ee384261d4fee1c42bd06663b7d0838e215705d74d82d4dee138a31b4f9ff",
+          "sha256": "45994c64d71e4d7ee4af413240b11c7f222111f1eb1fe14c46939f77640e9e6c",
           "target": "FERRO_INOUTgain.lua",
           "type": "script"
         },
@@ -80,7 +83,7 @@
           "sections": [
             "main"
           ],
-          "sha256": "905dffa14170a1ec2baf05824e6d77a0397bb4b11cf90d4e08acd7907fc5a2b5",
+          "sha256": "c0217d7afde28508a0c5f9d8e3d681d55cff81848e58ecf1718498d6dacb45df",
           "target": "FERRO_INOUTgain - Enable input only.lua",
           "type": "script"
         },
@@ -90,7 +93,7 @@
           "sections": [
             "main"
           ],
-          "sha256": "c2bf5857a77f2407df42d7c192d1e474bc5a0709fe67f7e6bbcca1272ed7d1cb",
+          "sha256": "6cc822ee73830e20525d86e305cdfee3e5a40e572710db0d54214f5e021d0fd0",
           "target": "FERRO_INOUTgain - Enable output only.lua",
           "type": "script"
         },
@@ -100,7 +103,7 @@
           "sections": [
             "main"
           ],
-          "sha256": "b13ffdc8a92d0a9d529120cfd20c6fcdc1c3bb4e0f64fe3149618b5be5970d45",
+          "sha256": "d41fd962aa50aa16f110772c7ae450f7a3a430d54abec1a4fd89ad8f0af616af",
           "target": "FERRO_INOUTgain - Enable on focused FX.lua",
           "type": "script"
         },
@@ -110,7 +113,7 @@
           "sections": [
             "main"
           ],
-          "sha256": "732ab5dd04cdef05263514078f223be38fac3a291dad15d4493a3d7edf2af565",
+          "sha256": "4267bdd568b37e8ab88f3a6a37d5a3489849a5ff81aa844a604434e12c9a6099",
           "target": "FERRO_INOUTgain - Panel.lua",
           "type": "script"
         },
@@ -118,7 +121,7 @@
           "path": "FERRO_INOUTgain/Files/lib/cleanup.lua",
           "platform": null,
           "sections": [],
-          "sha256": "ad2494fa726a193b3567560cb6e731c48e9499ef0126958e5733723e97de3a4e",
+          "sha256": "ae49cc5d52399dad5f0cd54a55f2cfc16af4663c4bbd8a424320ccb42d8d107f",
           "target": "lib/cleanup.lua",
           "type": "script"
         },
@@ -126,7 +129,7 @@
           "path": "FERRO_INOUTgain/Files/lib/gain.lua",
           "platform": null,
           "sections": [],
-          "sha256": "49cb713422da8ff6a07d27e9b058d187533e7743a5174ba6b5f23ca1b25ac446",
+          "sha256": "fa933f94c4ac37d3da863f77d46b20a94cc375dd07d94f054696f0e62037c047",
           "target": "lib/gain.lua",
           "type": "script"
         },
@@ -134,7 +137,7 @@
           "path": "FERRO_INOUTgain/Files/lib/panel.lua",
           "platform": null,
           "sections": [],
-          "sha256": "202436a5ae386b2e3351d9ea1c03b0a2bb9d11ca04ba036ec54ee12ff4306d47",
+          "sha256": "fbd4988602518b38e06df09074003e83dc8aae6362804bcce351a3c806d9bc9e",
           "target": "lib/panel.lua",
           "type": "script"
         },
@@ -150,7 +153,7 @@
           "path": "FERRO_INOUTgain/Files/lib/start.lua",
           "platform": null,
           "sections": [],
-          "sha256": "caa746f788f11b5d23f33e8013a434f1ec2a092559aaefabd622e0ac942b6c9c",
+          "sha256": "eae8f48d3da1d2e02296cbddfe842ae5cd9b43213aa91ac28ddd02ffe986a553",
           "target": "lib/start.lua",
           "type": "script"
         },
@@ -158,7 +161,7 @@
           "path": "FERRO_INOUTgain/Files/lib/target.lua",
           "platform": null,
           "sections": [],
-          "sha256": "1e4c4f71e297ff0bada880c8cf6f4d709c5a47b5ed44b25cf5acf437d954f3a5",
+          "sha256": "c437cca41a703f553f96fa2b5cff3ffccaa62d6d18ba736cef25552da54c92c6",
           "target": "lib/target.lua",
           "type": "script"
         },
@@ -190,9 +193,69 @@
           "path": "FERRO_INOUTgain/Files/effect/FERRO_INOUTgain.jsfx",
           "platform": null,
           "sections": [],
-          "sha256": "44c67a9e50159fc259ecfb195181c371c963e6e73b6c5711165b22c8aa6b2d9d",
+          "sha256": "c291f721ad07828f4d09d239c26927950fcb752efb9e1a09b6219c7145f24619",
           "target": "FERRO_INOUTgain.jsfx",
           "type": "effect"
+        },
+        {
+          "path": "FERRO_INOUTgain/Files/FERRO_INOUTgain - Container - Follow.lua",
+          "platform": null,
+          "sections": [
+            "main"
+          ],
+          "sha256": "57406399199b782a587cebd799ab12c459904bfdb90e307788356c0ea56d4a26",
+          "target": "FERRO_INOUTgain - Container - Follow.lua",
+          "type": "script"
+        },
+        {
+          "path": "FERRO_INOUTgain/Files/FERRO_INOUTgain - Container.lua",
+          "platform": null,
+          "sections": [
+            "main"
+          ],
+          "sha256": "ecf865b11204c6a783ea5ef7ee61efb16bb938e0f1fcab86768985a925a28940",
+          "target": "FERRO_INOUTgain - Container.lua",
+          "type": "script"
+        },
+        {
+          "path": "FERRO_INOUTgain/Files/lib/common.lua",
+          "platform": null,
+          "sections": [],
+          "sha256": "19d04a88803db64e2b7e111e0279ab807cb928d591538a0da82d0cc5a99d5da1",
+          "target": "lib/common.lua",
+          "type": "script"
+        },
+        {
+          "path": "FERRO_INOUTgain/Files/lib/follow.lua",
+          "platform": null,
+          "sections": [],
+          "sha256": "a01ce72785341e1e03e55cdff84093c5d866a23c3fd570dfd266974596fba4f9",
+          "target": "lib/follow.lua",
+          "type": "script"
+        },
+        {
+          "path": "FERRO_INOUTgain/Files/lib/pins.lua",
+          "platform": null,
+          "sections": [],
+          "sha256": "01b757492a4db25826b4dc0c122e8eb00d88f1e9e7cefe343fb5e5076c9d9f5f",
+          "target": "lib/pins.lua",
+          "type": "script"
+        },
+        {
+          "path": "FERRO_INOUTgain/Files/lib/strip.lua",
+          "platform": null,
+          "sections": [],
+          "sha256": "96de325fc3c783ca24b27c59e23ea8095dfc6bc394052277f38e0392ef134595",
+          "target": "lib/strip.lua",
+          "type": "script"
+        },
+        {
+          "path": "FERRO_INOUTgain/Files/lib/wrap.lua",
+          "platform": null,
+          "sections": [],
+          "sha256": "aa65a8d51b5a1e59c1c94c43ebbb0a6a72b55548b94e9867ad60ccc15d287438",
+          "target": "lib/wrap.lua",
+          "type": "script"
         }
       ],
       "folder": "FERRO_INOUTgain",
@@ -202,10 +265,10 @@
         "ReaImGui 0.10 or later",
         "js_ReaScriptAPI"
       ],
-      "summary": "Add automatable stereo input and output gain to individual track FX from a floating or FX rack panel.",
+      "summary": "Automate input and output gain per plug-in, adjust its track from the panel and optionally group the plug-in and gain stages in a container.",
       "title": "INOUTgain",
       "type": "lua",
-      "version": "0.3.2"
+      "version": "0.5.0"
     },
     "razor-transients-or-sustains": {
       "author": "FERRO",

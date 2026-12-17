@@ -1,7 +1,8 @@
--- INOUTgain 0.3.2. Retain existing track metadata across releases.
+-- INOUTgain 0.5.0. Retain existing track metadata across releases.
 local R=reaper
 local here=debug.getinfo(1,'S').source:sub(2):match('^(.*[\\/])')
 local T=dofile(here..'tree.lua')
+local pins=dofile(here..'pins.lua')(T)
 local U=dofile(here..'target.lua')
 local M={}
 local key='P_EXT:ferro_INOUTgain_v1'
@@ -72,6 +73,7 @@ function M.state(b)
   local n=tree and tree.ids[b.id]
   if not n or helper(t,n.i) or not T.serial(t,n) then return end
   if b.kind=='rack' and U.selected(t,tree)~=n.i then return end
+  if b.kind=='container' and not U.containerSelected(t,tree,n) then return end
   b.index=n.i
   local l=links(t)[b.id] or {}
   local state={managed=false}
@@ -84,7 +86,13 @@ function M.state(b)
         s.offline=R.TrackFX_GetOffline(t,near.i)
         s.bypass=not R.TrackFX_GetEnabled(t,near.i)
         state.managed=true
-      elseif tree.ids[l[side]] then s.broken=true end
+      elseif tree.ids[l[side]] then
+        s.broken=true
+        -- Keep Delete available if another FX separates a stage from its
+        -- owner. The displaced knob itself remains disabled.
+        local moved=tree.ids[l[side]]
+        if moved.parent==n.parent and M.inWrapper(t,n) and helper(t,moved.i) then state.managed=true end
+      end
     end
     state[side]=s
   end
@@ -217,6 +225,8 @@ function M.remove(b,side,id)
   end
   i=resolve(b,side,id)
   if not i then return nil,'The gain stage moved. Nothing was deleted.' end
+  local handled,problem=M.lastStage(b,side,id)
+  if handled~=nil or problem then return handled,problem end
   local touched=U.lastParameter(b)
   return transaction(b,'Remove '..side,function()
     local all=links(t)
@@ -259,5 +269,5 @@ function M.finish(b,id)
   local n=tree and tree.ids[id]
   if n and helper(b.track,n.i) then R.TrackFX_EndParamEdit(b.track,n.i,0) end
 end
-dofile(here..'cleanup.lua')(M,T,links,save,helper,transaction,U)
+dofile(here..'cleanup.lua')(M,T,links,save,helper,transaction,U,key,pins)
 return M

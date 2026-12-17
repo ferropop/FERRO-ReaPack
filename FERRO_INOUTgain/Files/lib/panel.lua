@@ -2,6 +2,8 @@
 return function(I,ctx,G)
   local R=reaper
   local V={}
+  local here=debug.getinfo(1,'S').source:sub(2):match('^(.*[\\/])')
+  local strip=dofile(here..'strip.lua')(I,ctx)
   local drag,pressed
   local flags=I.WindowFlags_NoDecoration | I.WindowFlags_NoMove | I.WindowFlags_NoDocking |
     I.WindowFlags_NoSavedSettings | I.WindowFlags_NoNav | I.WindowFlags_NoFocusOnAppearing |
@@ -25,12 +27,12 @@ return function(I,ctx,G)
     if drag and drag.changed then G.finish(drag.b,drag.id) end
     drag=nil
   end
-  function V.release() finish(); pressed=false end
-  function V.captured() return drag~=nil or pressed end
+  function V.release() finish(); strip.release(); pressed=false end
+  function V.captured() return drag~=nil or strip.captured() or pressed end
   local unit,w,h
   function V.size()
     unit=math.max(12,I.GetFontSize(ctx))
-    w,h=math.ceil(13.6*unit),math.ceil(13.95*unit)
+    w,h=math.ceil(13.6*unit),math.ceil(26.9*unit)
     return w,h
   end
   function V.draw(b,state,x,y)
@@ -111,7 +113,7 @@ return function(I,ctx,G)
                 drag.changed=G.write(b,side,id,drag.value) or drag.changed
               end
             else finish() end
-          elseif hover and not drag then
+          elseif hover and not drag and not strip.captured() then
             local wheel=I.GetMouseWheel(ctx)
             if wheel~=0 then single(b,side,id,value+wheel*(fine and .05 or .5)) end
           end
@@ -128,21 +130,22 @@ return function(I,ctx,G)
         end
         local ry=Y+10.03*u
         local click,hover=region(prefix..'remove',cx,ry,5.69*u,1.76*u)
-        I.SetItemTooltip(ctx,'Delete only the '..side..' gain JSFX')
+        I.SetItemTooltip(ctx,'Remove '..side..' gain. Removing the last stage also unwraps an otherwise empty INOUTgain container.')
         rect(cx-2.84*u,ry-.88*u,cx+2.84*u,ry+.88*u,hover and 0x753e43ff or 0x29313cff,.35*u)
         label(cx,ry,'Remove',hover and 0xffedeaff or 0xd5dde5ff)
         if click then after=function() report(G.remove(b,side,id)) end end
       end
       column('IN',X+w*.25,0x55ddc1ff)
       column('OUT',X+w*.75,0xffb173ff)
-      local cx,cy=X+w*.5,Y+12.44*u
+      strip.draw(b,X,Y+11.42*u,w,u,dl,region,rect,label,drag~=nil)
+      local cx,cy=X+w*.5,Y+25.39*u
       local click,hot=region(b.id..'deletePlugin',cx,cy,w-1.1*u,1.92*u)
       I.SetItemTooltip(ctx,'Delete the original plug-in and all linked gain stages together')
       rect(X+.55*u,cy-.96*u,X+w-.55*u,cy+.96*u,hot and 0x853d48ff or 0x39292fff,.35*u)
       label(cx,cy,'Delete plugin',hot and white or 0xffaaa8ff)
       if click then after=function() report(G.deletePlugin(b)) end end
       I.End(ctx)
-    else finish() end
+    else V.release() end
     I.PopStyleColor(ctx)
     I.PopStyleVar(ctx,3)
     if after then after() end

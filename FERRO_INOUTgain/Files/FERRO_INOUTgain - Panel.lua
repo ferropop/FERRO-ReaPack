@@ -1,5 +1,5 @@
 -- @description FERRO_INOUTgain - Panel
--- @version 0.3.2
+-- @version 0.5.0
 -- @author FERRO
 -- Background panel. The main hotkey starts this automatically.
 local root=debug.getinfo(1,'S').source:sub(2):match('^(.*[\\/])')

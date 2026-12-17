@@ -1,15 +1,19 @@
 local R=reaper
 local root=debug.getinfo(1,'S').source:sub(2):match('^(.*[\\/])lib[\\/]')
 local title='FERRO_INOUTgain'
-local build='0.3.2'
-local A={}
+local build='0.5.0'
+local A={build=build}
 function A.active(on)
   if on then
     R.SetExtState(title,'panel_v2',root,false)
     R.SetExtState(title,'panel_build',build,false)
+    R.SetExtState('ferro_window_buddies','inout_panel',title,false)
   else
     R.DeleteExtState(title,'panel_v2',false)
     R.DeleteExtState(title,'panel_build',false)
+    if R.GetExtState('ferro_window_buddies','inout_panel')==title then
+      R.DeleteExtState('ferro_window_buddies','inout_panel',false)
+    end
   end
 end
 function A.check()
@@ -29,9 +33,9 @@ end
 
 -- The shortcut is a one-shot action, independent of the deferred controller.
 -- Pass identity across script instances, never a cached FX index.
-local function send(b)
+local function send(b,panel)
   local address=b.hwnd and R.JS_Window_AddressFromHandle(b.hwnd) or 0
-  R.SetExtState(title,'reveal_v2',table.concat({R.GetTrackGUID(b.track),b.id,b.kind,
+  R.SetExtState(panel,'reveal_v2',table.concat({R.GetTrackGUID(b.track),b.id,b.kind,
     ('%.0f'):format(address)},'|'),false)
 end
 function A.request()
@@ -57,6 +61,15 @@ function A.enable(mode)
   local cmd
   local running=R.GetExtState(title,'panel_v2')==root
   local stale=running and R.GetExtState(title,'panel_build')~=build
+  -- The manual startup panel and the FERRO shortcut can share the same
+  -- controller. Avoid starting a competing copy over the same editor.
+  local peer=R.GetExtState('ferro_window_buddies','inout_panel')
+  if not running and peer~='' and peer~=title and R.GetExtState(peer,'panel_build')==build
+      and R.GetExtState(peer,'panel_v2')~='' then
+    local ok,msg=G.add(b,mode)
+    if ok then send(b,peer) else R.MB(msg,title,0) end
+    return
+  end
   if not running or stale then
     cmd=R.AddRemoveReaScript(true,0,root..title..' - Panel.lua',true)
     if cmd==0 then R.MB('Cannot register the INOUTgain panel.',title,0);return end
@@ -66,7 +79,7 @@ function A.enable(mode)
   -- A deferred Lua action retains its original modules even after an update.
   -- Relaunch only this installation's old panel, once its exit handler ran.
   local function reveal()
-    send(b)
+    send(b,title)
     if cmd and R.GetToggleCommandStateEx(0,cmd)~=1 then R.Main_OnCommand(cmd,0) end
   end
   if stale and R.GetToggleCommandStateEx(0,cmd)==1 then

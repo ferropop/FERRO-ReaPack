@@ -45,13 +45,54 @@ function U.selected(t,tree)
   end
   return i
 end
+function U.wrapperChild(t,tree,box)
+  if not box or not box.count or box.count==0 then return end
+  local _,raw=R.GetSetMediaTrackInfo_String(t,'P_EXT:ferro_INOUTgain_wrapper_v1','',false)
+  for id,owner in (raw or ''):gmatch('([^|;]+)|([^|;]+);') do
+    if id==box.id then
+      local n=tree.ids[owner]
+      if n and n.parent==box then return n end
+    end
+  end
+end
+function U.containerSelected(t,tree,n)
+  if not n or U.wrapperChild(t,tree,n.parent)~=n then return false end
+  local ft,fi=focus()
+  local active=ft==t and tree.slots[fi]
+  if active and active.parent==n.parent then return active==n end
+  local other=n.siblings[n.pos+1] or n.siblings[n.pos-1]
+  local value=tonumber(T.prop(t,n.i,'chain_sel'))
+  if value and other then
+    local adjacent=tonumber(T.prop(t,other.i,'chain_sel'))
+    if adjacent~=nil and adjacent==value then return value==n.i or value==n.pos-1 end
+    if value==0 or value==1 then return value==1 end
+  end
+  return true
+end
+-- A container's own FX chain and a separate child editor may coexist.
+-- Always resolve the editor from the current child address after a move.
+function U.editorFloat(t,n)
+  local h=R.TrackFX_GetFloatingWindow(t,n.i)
+  if live(h) and (not n.parent or h~=R.TrackFX_GetFloatingWindow(t,n.parent.i)) then return h end
+end
+local function wrappedFloat(t,tree,n)
+  if n.parent and U.wrapperChild(t,tree,n.parent)==n then return U.editorFloat(t,n) end
+end
 function U.make(t,tree,i,kind,h)
   local n=tree and tree.slots[i]
   if not n then return nil,'Select a track plug-in in the FX chain.' end
+  if kind=='float' and n.count then
+    local child=U.wrapperChild(t,tree,n)
+    if child and U.containerSelected(t,tree,child) then n,i,kind=child,child.i,'container' end
+  end
   if (n.count and n.count>0) or T.prop(t,i,'fx_type')=='Container' then
     return nil,'Select the plug-in inside the container first.'
   end
   if not T.serial(t,n) then return nil,'Select a serial plug-in. Parallel lanes are unsupported.' end
+  if kind~='float' then
+    local editor=wrappedFloat(t,tree,n)
+    if editor then kind,h='float',editor end
+  end
   return {project=R.EnumProjects(-1,''),track=t,id=n.id,index=i,kind=kind,hwnd=h}
 end
 local function fromRack(t,hit,knownRack)
@@ -107,6 +148,18 @@ function U.window(b,tree)
   local n=tree and tree.ids[b.id]
   if not n then return end
   b.index=n.i
+  -- A queued reveal or hover can still carry the old rack handle.
+  if b.kind~='float' then
+    local editor=wrappedFloat(b.track,tree,n)
+    if editor then
+      b.kind,b.hwnd='float',editor
+      return editor
+    end
+  end
+  if b.kind=='container' then
+    if not U.containerSelected(b.track,tree,n) then return end
+    return R.TrackFX_GetFloatingWindow(b.track,n.parent.i)
+  end
   if b.kind=='rack' then
     if U.selected(b.track,tree)~=n.i then return end
     if not live(b.hwnd) then return end
@@ -120,7 +173,7 @@ function U.lastParameter(b)
   local param=tonumber(value:match('^%s*%-?%d+[%s,]+(%-?%d+)%s*$'))
   return param and param>=0 and param or 0
 end
-local function remember(t,i,touched)
+function U.remember(t,i,touched)
   R.TrackFX_SetNamedConfigParm(t,i,'focused','1')
   local count=R.TrackFX_GetNumParams(t,i)
   if count>0 then
@@ -141,13 +194,39 @@ function U.focusRackFX(b,n)
     local list=R.JS_Window_FindChildByID(b.hwnd,1076)
     if live(list) then R.JS_Window_SetFocus(list) end
   end
-  remember(t,i,touched)
+  U.remember(t,i,touched)
+end
+-- Select the child in its own native container window. Showing the
+-- child with TrackFX_Show(...,1) would open a separate full track rack.
+function U.selectInside(t,n,touched)
+  local other=n.siblings[n.pos+1] or n.siblings[n.pos-1]
+  local value=tonumber(T.prop(t,n.i,'chain_sel'))
+  local adjacent=other and tonumber(T.prop(t,other.i,'chain_sel'))
+  local which=1
+  -- If only the heading is selected, both children can report a
+  -- cleared per-FX flag. Zero here need not mean shared slot zero.
+  local heading=value==0 and adjacent==0 and n.parent and T.prop(t,n.parent.i,'chain_sel')=='1'
+  if not heading and value and value==adjacent then
+    which=value>=0x2000000 and n.i or n.pos-1
+  end
+  R.TrackFX_SetNamedConfigParm(t,n.i,'chain_sel',tostring(which))
+  U.remember(t,n.i,touched)
 end
 function U.reselect(b,tree,touched)
   local n=tree and tree.ids[b.id]
   if not n then return end
   local t,i=b.track,n.i
   b.index=i
+  local editor=wrappedFloat(t,tree,n)
+  if editor then
+    b.kind,b.hwnd='float',editor
+    U.remember(t,i,touched)
+    return
+  end
+  if b.kind=='container' and n.parent and live(R.TrackFX_GetFloatingWindow(t,n.parent.i)) then
+    U.selectInside(t,n,touched)
+    return
+  end
   local visible=R.TrackFX_GetChainVisible(t)~=-1
   -- Set the saved chain selection even when the rack is closed. Do not
   -- show the chain just to restore its selection for a floating editor.
@@ -160,6 +239,6 @@ function U.reselect(b,tree,touched)
     R.TrackFX_SetNamedConfigParm(t,i,'chain_sel',tostring(i))
   end
   if visible and U.selected(t,tree)~=i then R.TrackFX_Show(t,i,1) end
-  remember(t,i,touched)
+  U.remember(t,i,touched)
 end
 return U

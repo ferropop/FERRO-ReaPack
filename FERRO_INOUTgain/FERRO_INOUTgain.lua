@@ -1,10 +1,13 @@
 -- @description FERRO_INOUTgain
--- @version 0.3.2
+-- @version 0.5.0
 -- @author FERRO
 -- @link Requirements and installation https://github.com/ferropop/FERRO-ReaPack#readme
 -- @changelog
---   After Delete plugin in the FX rack, select and focus the nearest preceding plug-in, skipping INOUTgain stages and container headings.
---   If no earlier plug-in exists, select the next one when available. Deleting from a floating editor leaves rack focus alone.
+--   New optional Main action FERRO_INOUTgain - Container wraps the plug-in and linked stages together, adds OUT if needed and keeps their place in nested chains. The original shortcut still adds OUT directly.
+--   The panel follows a floating plug-in without opening the FX rack. Open the container yourself and Follow selects the plug-in once, leaving you free to select helpers and other FX.
+--   Wrapping checks audio pin mappings and existing envelope point counts. New stereo gain stages process channels 1/2. Check sidechains and multi-output setups before mixing.
+--   Remove the last gain stage to move the plug-in back and clean up its wrapper. Delete plugin can remove the whole group in one undo step. If you added other FX, you can keep them.
+--   Control the owning track with a vertical volume fader, pan, mute and solo. Ctrl-click or Command-click the fader to reset to 0 dB. Each drag creates one undo step.
 -- @metapackage
 -- @provides
 --   [main=main] /FERRO_INOUTgain/Files/FERRO_INOUTgain.lua > FERRO_INOUTgain.lua
@@ -22,3 +25,10 @@
 --   [nomain] /FERRO_INOUTgain/Files/lib/window_buddy.lua > lib/window_buddy.lua
 --   [nomain] /FERRO_INOUTgain/Files/Startup.lua > Startup.lua
 --   [effect] /FERRO_INOUTgain/Files/effect/FERRO_INOUTgain.jsfx > FERRO_INOUTgain.jsfx
+--   [main=main] /FERRO_INOUTgain/Files/FERRO_INOUTgain - Container - Follow.lua > FERRO_INOUTgain - Container - Follow.lua
+--   [main=main] /FERRO_INOUTgain/Files/FERRO_INOUTgain - Container.lua > FERRO_INOUTgain - Container.lua
+--   [nomain] /FERRO_INOUTgain/Files/lib/common.lua > lib/common.lua
+--   [nomain] /FERRO_INOUTgain/Files/lib/follow.lua > lib/follow.lua
+--   [nomain] /FERRO_INOUTgain/Files/lib/pins.lua > lib/pins.lua
+--   [nomain] /FERRO_INOUTgain/Files/lib/strip.lua > lib/strip.lua
+--   [nomain] /FERRO_INOUTgain/Files/lib/wrap.lua > lib/wrap.lua
